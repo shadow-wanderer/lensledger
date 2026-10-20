@@ -1,0 +1,78 @@
+import { useEffect, useRef, useState } from 'react'
+import { Button } from '../../ui'
+
+/** Draw-with-finger-or-mouse signature. Returns a PNG data URL via onChange ('' when blank). */
+export function SignaturePad({ onChange }: { onChange: (dataUrl: string) => void }) {
+  const ref = useRef<HTMLCanvasElement>(null)
+  const drawing = useRef(false)
+  const [empty, setEmpty] = useState(true)
+
+  useEffect(() => {
+    const c = ref.current
+    if (!c) return
+    const ratio = window.devicePixelRatio || 1
+    c.width = c.offsetWidth * ratio
+    c.height = c.offsetHeight * ratio
+    const ctx = c.getContext('2d')!
+    ctx.scale(ratio, ratio)
+    ctx.lineWidth = 2.2
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+    ctx.strokeStyle = '#0f172a'
+  }, [])
+
+  const pos = (e: React.PointerEvent) => {
+    const r = ref.current!.getBoundingClientRect()
+    return { x: e.clientX - r.left, y: e.clientY - r.top }
+  }
+
+  function down(e: React.PointerEvent) {
+    drawing.current = true
+    ref.current!.setPointerCapture(e.pointerId)
+    const ctx = ref.current!.getContext('2d')!
+    const p = pos(e)
+    ctx.beginPath()
+    ctx.moveTo(p.x, p.y)
+    ctx.lineTo(p.x + 0.01, p.y + 0.01)
+    ctx.stroke()
+  }
+  function move(e: React.PointerEvent) {
+    if (!drawing.current) return
+    const ctx = ref.current!.getContext('2d')!
+    const p = pos(e)
+    ctx.lineTo(p.x, p.y)
+    ctx.stroke()
+  }
+  function up() {
+    if (!drawing.current) return
+    drawing.current = false
+    setEmpty(false)
+    onChange(ref.current!.toDataURL('image/png'))
+  }
+  function clear() {
+    const c = ref.current!
+    c.getContext('2d')!.clearRect(0, 0, c.width, c.height)
+    setEmpty(true)
+    onChange('')
+  }
+
+  return (
+    <div>
+      <canvas
+        ref={ref}
+        aria-label="Signature pad"
+        className="h-36 w-full touch-none rounded-lg border border-dashed border-slate-400 bg-white keep-white"
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerLeave={up}
+      />
+      <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
+        <span>{empty ? 'Sign above with your finger or mouse' : 'Signature captured'}</span>
+        <Button size="sm" variant="ghost" onClick={clear}>
+          Clear
+        </Button>
+      </div>
+    </div>
+  )
+}

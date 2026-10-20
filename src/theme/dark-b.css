@@ -1,0 +1,66 @@
+/* Dark palettes, part 2. See dark-base.css for the rules. Screen only. */
+@media screen {
+  /* Deep red-purple. */
+  [data-mode="dark"][data-dark="wine"] {
+    --page-bg: #1a0b10;
+    --surface: #26111a;
+    --color-slate-50: #2f1620;
+    --color-slate-100: #3a1c28;
+    --color-slate-200: #532a3a;
+    --color-slate-300: #74404f;
+    --color-slate-400: #b8909d;
+    --color-slate-500: #c8a8b3;
+    --color-slate-600: #d6bcc5;
+    --color-slate-700: #e3d0d6;
+    --color-slate-800: #f1e4e8;
+    --color-slate-900: #fbf4f6;
+  }
+
+  /* Deep violet. */
+  [data-mode="dark"][data-dark="aubergine"] {
+    --page-bg: #150d1f;
+    --surface: #1e1330;
+    --color-slate-50: #261a3b;
+    --color-slate-100: #2f2148;
+    --color-slate-200: #443163;
+    --color-slate-300: #5f4a85;
+    --color-slate-400: #a594c9;
+    --color-slate-500: #b8a9d7;
+    --color-slate-600: #c9bde2;
+    --color-slate-700: #d9d0ec;
+    --color-slate-800: #ebe6f6;
+    --color-slate-900: #f7f4fc;
+  }
+
+  /* Warm dark brown. */
+  [data-mode="dark"][data-dark="espresso"] {
+    --page-bg: #14100d;
+    --surface: #1e1814;
+    --color-slate-50: #26201a;
+    --color-slate-100: #2f2720;
+    --color-slate-200: #443a30;
+    --color-slate-300: #5e5044;
+    --color-slate-400: #a99884;
+    --color-slate-500: #bcad9b;
+    --color-slate-600: #cdc0b1;
+    --color-slate-700: #ddd3c7;
+    --color-slate-800: #eee7df;
+    --color-slate-900: #f9f6f2;
+  }
+
+  /* Cool blue-grey, softer than midnight. */
+  [data-mode="dark"][data-dark="steel"] {
+    --page-bg: #11151a;
+    --surface: #1a2028;
+    --color-slate-50: #20272f;
+    --color-slate-100: #272f39;
+    --color-slate-200: #38424f;
+    --color-slate-300: #4f5c6c;
+    --color-slate-400: #8795a8;
+    --color-slate-500: #a0adbe;
+    --color-slate-600: #b5c0ce;
+    --color-slate-700: #cad2dd;
+    --color-slate-800: #e1e6ed;
+    --color-slate-900: #f3f5f8;
+  }
+}

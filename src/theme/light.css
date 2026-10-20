@@ -1,0 +1,76 @@
+/*
+ * Light themes. Each one sets the page background, the card surface, and the whole grey
+ * scale the app uses (slate-50 ... slate-900). Same rules as the dark themes:
+ *   50-300  = fills, dividers, borders   (light to darker)
+ *   400-900 = text                        (400 = faint hints ... 900 = headings)
+ * Text shades are chosen to pass WCAG AA (4.5:1) on both the page and card colors;
+ * 800 and 900 pass AAA (7:1). themes.test.ts enforces it, so edits can't quietly break reading.
+ *
+ * The first block is also the base that printing uses. Everything after it is
+ * screen-only, so a printed page is always clean black on white.
+ * Selectors work on any element ([data-mode][data-light]), which lets the Settings
+ * previews show a theme without applying it.
+ */
+:root,
+[data-mode="light"][data-light="clean"] {
+  --page-bg: #f8fafc;
+  --surface: #ffffff;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #5b6b82;
+  --color-slate-500: #4a5a70;
+  --color-slate-600: #3b4a5f;
+  --color-slate-700: #2d3b4f;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  /*
+   * Tailwind's emerald-600 (3.8:1) and rose-600 (4.49:1) are just too faint as small text
+   * on light backgrounds. These slightly deeper versions pass 4.5:1 on every light theme.
+   * rose-600 is also the danger-button fill, where white text only gets easier to read.
+   */
+  --color-emerald-600: #047857;
+  --color-rose-600: #be123c;
+}
+
+@media screen {
+  [data-mode="light"][data-light="paper"] {
+    --page-bg: #f6f1e7;
+    --surface: #fffcf6;
+    --color-slate-50: #faf6ee;
+    --color-slate-100: #f1ebdf;
+    --color-slate-200: #e3dccd;
+    --color-slate-300: #cdc4b1;
+    --color-slate-400: #6b6253;
+    --color-slate-500: #574f42;
+    --color-slate-600: #453e33;
+    --color-slate-700: #342e26;
+    --color-slate-800: #231f19;
+    --color-slate-900: #14110d;
+  }
+
+  [data-mode="light"][data-light="mist"] {
+    --page-bg: #eef3fa;
+    --surface: #fafcff;
+    --color-slate-50: #f3f7fc;
+    --color-slate-100: #e8eff8;
+    --color-slate-200: #d5e0ee;
+    --color-slate-300: #b8c8dc;
+    --color-slate-400: #536884;
+    --color-slate-500: #425672;
+    --color-slate-600: #334560;
+    --color-slate-700: #25344b;
+    --color-slate-800: #172338;
+    --color-slate-900: #0b1424;
+  }
+
+  /* Cards take the surface color in every light theme (Tailwind's bg-white is a fixed white). */
+  html .bg-white {
+    background-color: var(--surface);
+  }
+  /* The signature pad must stay white so dark ink is always visible. */
+  html .keep-white {
+    background-color: #ffffff;
+  }
+}

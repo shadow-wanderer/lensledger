@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121212" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>LensLedger – photography business manager</title>
+    <script>
+      // Paint the saved theme before the app loads so there is no flash of the wrong colors.
+      // Keep the storage keys in step with src/theme/themes.ts.
+      // The defaults (dark, charcoal, forest) must match src/theme/themes.ts; defaults.test.ts checks it.
+      var r = document.documentElement
+      r.dataset.mode = 'dark'
+      r.dataset.dark = 'charcoal'
+      r.dataset.light = 'clean'
+      r.dataset.accent = 'forest'
+      try {
+        var a = localStorage.getItem('lensledger.accent')
+        var m = localStorage.getItem('lensledger.mode')
+        var l = localStorage.getItem('lensledger.light')
+        var d = localStorage.getItem('lensledger.dark')
+        if (a) r.dataset.accent = a
+        if (l) r.dataset.light = l
+        if (d) r.dataset.dark = d
+        // Nothing saved means dark. Only an explicit "system" follows the device.
+        var dark = m === 'light' ? false : m === 'system' ? window.matchMedia('(prefers-color-scheme: dark)').matches : true
+        r.dataset.mode = dark ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

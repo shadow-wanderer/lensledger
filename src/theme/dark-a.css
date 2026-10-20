@@ -1,0 +1,83 @@
+/* Dark palettes, part 1. See dark-base.css for the rules. Screen only. */
+@media screen {
+  /* Midnight blue. */
+  [data-mode="dark"][data-dark="midnight"] {
+    --page-bg: #0b1120;
+    --surface: #111a2e;
+    --color-slate-50: #162038;
+    --color-slate-100: #1b2845;
+    --color-slate-200: #2a3858;
+    --color-slate-300: #3a4a6b;
+    --color-slate-400: #7d8cab;
+    --color-slate-500: #97a6c0;
+    --color-slate-600: #acb9ce;
+    --color-slate-700: #c4cfdf;
+    --color-slate-800: #dde5f0;
+    --color-slate-900: #f1f5f9;
+  }
+
+  /* Neutral charcoal grey: the default dark theme, used when no dark theme has been chosen yet. */
+  [data-mode="dark"],
+  [data-mode="dark"][data-dark="charcoal"] {
+    --page-bg: #121212;
+    --surface: #1c1c1e;
+    --color-slate-50: #232326;
+    --color-slate-100: #2a2a2e;
+    --color-slate-200: #3a3a3f;
+    --color-slate-300: #505058;
+    --color-slate-400: #8e8e96;
+    --color-slate-500: #a6a6ae;
+    --color-slate-600: #bcbcc4;
+    --color-slate-700: #d0d0d6;
+    --color-slate-800: #e6e6ea;
+    --color-slate-900: #f5f5f7;
+  }
+
+  /* True black: saves battery on OLED screens. */
+  [data-mode="dark"][data-dark="black"] {
+    --page-bg: #000000;
+    --surface: #0a0a0a;
+    --color-slate-50: #141414;
+    --color-slate-100: #1c1c1c;
+    --color-slate-200: #2c2c2c;
+    --color-slate-300: #444444;
+    --color-slate-400: #8a8a8a;
+    --color-slate-500: #a3a3a3;
+    --color-slate-600: #b8b8b8;
+    --color-slate-700: #cecece;
+    --color-slate-800: #e5e5e5;
+    --color-slate-900: #fafafa;
+  }
+
+  /* Deep green. */
+  [data-mode="dark"][data-dark="forest"] {
+    --page-bg: #0a1410;
+    --surface: #101e18;
+    --color-slate-50: #15271f;
+    --color-slate-100: #1b3128;
+    --color-slate-200: #2a4538;
+    --color-slate-300: #3d6050;
+    --color-slate-400: #7fa592;
+    --color-slate-500: #98bba9;
+    --color-slate-600: #afcfbf;
+    --color-slate-700: #c5dfd1;
+    --color-slate-800: #deeee5;
+    --color-slate-900: #f0f9f4;
+  }
+
+  /* Deep teal. */
+  [data-mode="dark"][data-dark="ocean"] {
+    --page-bg: #07161a;
+    --surface: #0d2229;
+    --color-slate-50: #112b33;
+    --color-slate-100: #16363f;
+    --color-slate-200: #234a55;
+    --color-slate-300: #35666f;
+    --color-slate-400: #77a8b3;
+    --color-slate-500: #92bbc5;
+    --color-slate-600: #a9ccd5;
+    --color-slate-700: #c1dce3;
+    --color-slate-800: #dbeef2;
+    --color-slate-900: #effafc;
+  }
+}

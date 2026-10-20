@@ -1,0 +1,54 @@
+/*
+ * Shared dark-mode rules. The actual dark palettes (page, surface and the grey scale)
+ * live in dark-a.css and dark-b.css, one block per theme.
+ *
+ * Dark themes invert the slate scale: 50 is the darkest fill and 900 is the brightest
+ * text, which flips every slate-* class in the app at once.
+ *   50-300  = fills, dividers, borders   (dark to lighter)
+ *   400-900 = text                        (400 = faint hints ... 900 = headings)
+ * Accent tints (50-200) become deep tints of the accent hue, so the same accent works
+ * on every dark theme. 500/600 (buttons) stay put and always carry white text.
+ * Screen only: printing always produces a normal light page.
+ */
+@media screen {
+  [data-mode="dark"] {
+    color-scheme: dark;
+
+    --color-indigo-50: var(--a-900);
+    --color-indigo-100: var(--a-800);
+    --color-indigo-200: var(--a-700);
+    --color-indigo-800: var(--a-200);
+
+    --color-emerald-100: #063b2d;
+    --color-emerald-600: #34d399;
+    --color-emerald-800: #a7f3d0;
+    --color-rose-100: #4a1426;
+    --color-rose-200: #7f1d35;
+    --color-rose-800: #fecdd3;
+    --color-amber-50: #2b1e0a;
+    --color-amber-100: #3f2b0b;
+    --color-amber-700: #fbbf24;
+    --color-amber-800: #fcd34d;
+    --color-amber-900: #fde68a;
+    --color-sky-100: #0b3a57;
+    --color-sky-800: #bae6fd;
+  }
+
+  /* Toasts and dark pills keep white text, so they need a dark fill in dark mode. */
+  html[data-mode="dark"] .bg-slate-800 {
+    background-color: var(--color-slate-200);
+  }
+  /* Modal backdrop. */
+  html[data-mode="dark"] .bg-slate-900\/40 {
+    background-color: rgb(0 0 0 / 0.6);
+  }
+  /* Links and the active menu item. */
+  html[data-mode="dark"] .text-indigo-700 {
+    color: var(--a-200);
+  }
+  /* Error and overdue text. */
+  html[data-mode="dark"] .text-rose-600,
+  html[data-mode="dark"] .text-rose-700 {
+    color: #fb7185;
+  }
+}

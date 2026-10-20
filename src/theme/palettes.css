@@ -1,0 +1,122 @@
+/*
+ * Accent palettes. Each block defines --a-50 ... --a-900 for one accent.
+ * Setting data-accent="ocean" on <html> re-colors the whole app; setting it on
+ * a single element (like a swatch) scopes the palette to that element.
+ * Shades 600 and 700 are chosen so white text on them passes WCAG AA (4.5:1);
+ * src/theme/themes.test.ts enforces that.
+ */
+[data-accent="indigo"] {
+  --a-50: #eef2ff;
+  --a-100: #e0e7ff;
+  --a-200: #c7d2fe;
+  --a-300: #a5b4fc;
+  --a-400: #818cf8;
+  --a-500: #6366f1;
+  --a-600: #4f46e5;
+  --a-700: #4338ca;
+  --a-800: #3730a3;
+  --a-900: #312e81;
+}
+
+[data-accent="ocean"] {
+  --a-50: #eff6ff;
+  --a-100: #dbeafe;
+  --a-200: #bfdbfe;
+  --a-300: #93c5fd;
+  --a-400: #60a5fa;
+  --a-500: #3b82f6;
+  --a-600: #2563eb;
+  --a-700: #1d4ed8;
+  --a-800: #1e40af;
+  --a-900: #1e3a8a;
+}
+
+[data-accent="lagoon"] {
+  --a-50: #f0fdfa;
+  --a-100: #ccfbf1;
+  --a-200: #99f6e4;
+  --a-300: #5eead4;
+  --a-400: #2dd4bf;
+  --a-500: #0d9488;
+  --a-600: #0f766e;
+  --a-700: #115e59;
+  --a-800: #134e4a;
+  --a-900: #042f2e;
+}
+
+/*
+ * Forest is also the fallback when no accent has been chosen: the app's default accent.
+ * The fallback is written :where(:root), which has ZERO priority. A plain :root has the same priority as
+ * [data-accent="..."], so this later block would silently override Indigo, Ocean and Lagoon, which
+ * come before it in the file. With :where, any accent that is actually chosen always wins.
+ */
+:where(:root),
+[data-accent="forest"] {
+  --a-50: #f0fdf4;
+  --a-100: #dcfce7;
+  --a-200: #bbf7d0;
+  --a-300: #86efac;
+  --a-400: #4ade80;
+  --a-500: #16a34a;
+  --a-600: #15803d;
+  --a-700: #166534;
+  --a-800: #14532d;
+  --a-900: #052e16;
+}
+
+[data-accent="sunset"] {
+  --a-50: #fff7ed;
+  --a-100: #ffedd5;
+  --a-200: #fed7aa;
+  --a-300: #fdba74;
+  --a-400: #fb923c;
+  --a-500: #ea580c;
+  --a-600: #c2410c;
+  --a-700: #9a3412;
+  --a-800: #7c2d12;
+  --a-900: #431407;
+}
+
+[data-accent="plum"] {
+  --a-50: #faf5ff;
+  --a-100: #f3e8ff;
+  --a-200: #e9d5ff;
+  --a-300: #d8b4fe;
+  --a-400: #c084fc;
+  --a-500: #a855f7;
+  --a-600: #9333ea;
+  --a-700: #7e22ce;
+  --a-800: #6b21a8;
+  --a-900: #581c87;
+}
+
+[data-accent="graphite"] {
+  --a-50: #f8fafc;
+  --a-100: #f1f5f9;
+  --a-200: #e2e8f0;
+  --a-300: #cbd5e1;
+  --a-400: #94a3b8;
+  --a-500: #475569;
+  --a-600: #334155;
+  --a-700: #1e293b;
+  --a-800: #0f172a;
+  --a-900: #0b1220;
+}
+
+/*
+ * The components use Tailwind's indigo-* classes for "the accent color".
+ * Re-pointing those variables at the active palette re-themes everything
+ * without touching a single component.
+ */
+html {
+  --color-indigo-50: var(--a-50);
+  --color-indigo-100: var(--a-100);
+  --color-indigo-200: var(--a-200);
+  --color-indigo-300: var(--a-300);
+  --color-indigo-400: var(--a-400);
+  --color-indigo-500: var(--a-500);
+  --color-indigo-600: var(--a-600);
+  --color-indigo-700: var(--a-700);
+  --color-indigo-800: var(--a-800);
+  --color-indigo-900: var(--a-900);
+}

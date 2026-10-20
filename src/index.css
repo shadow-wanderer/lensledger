@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "./theme/palettes.css";
+@import "./theme/accents-more.css";
+@import "./theme/light.css";
+@import "./theme/light-tinted.css";
+@import "./theme/dark-base.css";
+@import "./theme/dark-a.css";
+@import "./theme/dark-b.css";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--page-bg, #f8fafc);
+  color: var(--color-slate-800, #1e293b);
+  -webkit-font-smoothing: antialiased;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Native file pickers ignore the page font and colors, so match them to the rest of the UI. */
+input[type="file"] {
+  font-size: 0.875rem;
+  color: var(--color-slate-600);
+}
+input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-slate-300);
+  background-color: var(--surface, #fff);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-slate-700);
+}
+input[type="file"]::file-selector-button:hover {
+  background-color: var(--color-slate-50);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

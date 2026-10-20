@@ -1,0 +1,82 @@
+/*
+ * More accent palettes (see palettes.css for how accents work).
+ * Shade 600 must keep white button text at 4.5:1 or better, so the brighter
+ * hues (rose, azure, moss) use their darker shades there. themes.test.ts checks it.
+ */
+[data-accent="rose"] {
+  --a-50: #fff1f2;
+  --a-100: #ffe4e6;
+  --a-200: #fecdd3;
+  --a-300: #fda4af;
+  --a-400: #fb7185;
+  --a-500: #f43f5e;
+  --a-600: #e11d48;
+  --a-700: #be123c;
+  --a-800: #9f1239;
+  --a-900: #881337;
+}
+
+[data-accent="crimson"] {
+  --a-50: #fef2f2;
+  --a-100: #fee2e2;
+  --a-200: #fecaca;
+  --a-300: #fca5a5;
+  --a-400: #f87171;
+  --a-500: #ef4444;
+  --a-600: #dc2626;
+  --a-700: #b91c1c;
+  --a-800: #991b1b;
+  --a-900: #7f1d1d;
+}
+
+[data-accent="azure"] {
+  --a-50: #f0f9ff;
+  --a-100: #e0f2fe;
+  --a-200: #bae6fd;
+  --a-300: #7dd3fc;
+  --a-400: #38bdf8;
+  --a-500: #0284c7;
+  --a-600: #0369a1;
+  --a-700: #075985;
+  --a-800: #0c4a6e;
+  --a-900: #082f49;
+}
+
+[data-accent="berry"] {
+  --a-50: #fdf4ff;
+  --a-100: #fae8ff;
+  --a-200: #f5d0fe;
+  --a-300: #f0abfc;
+  --a-400: #e879f9;
+  --a-500: #c026d3;
+  --a-600: #a21caf;
+  --a-700: #86198f;
+  --a-800: #701a75;
+  --a-900: #4a044e;
+}
+
+[data-accent="moss"] {
+  --a-50: #f7fee7;
+  --a-100: #ecfccb;
+  --a-200: #d9f99d;
+  --a-300: #bef264;
+  --a-400: #a3e635;
+  --a-500: #65a30d;
+  --a-600: #4d7c0f;
+  --a-700: #3f6212;
+  --a-800: #365314;
+  --a-900: #1a2e05;
+}
+
+[data-accent="cocoa"] {
+  --a-50: #fdf8f6;
+  --a-100: #f2e8e5;
+  --a-200: #eaddd7;
+  --a-300: #e0cec7;
+  --a-400: #d2bab0;
+  --a-500: #a18072;
+  --a-600: #8a5a44;
+  --a-700: #6f4430;
+  --a-800: #54331f;
+  --a-900: #3a2214;
+}

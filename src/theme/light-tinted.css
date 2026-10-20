@@ -1,0 +1,48 @@
+/* More light themes. See light.css for the rules every palette follows. Screen only. */
+@media screen {
+  [data-mode="light"][data-light="sage"] {
+    --page-bg: #eef3ec;
+    --surface: #fbfdfa;
+    --color-slate-50: #f3f7f1;
+    --color-slate-100: #e6eee3;
+    --color-slate-200: #d2dfcd;
+    --color-slate-300: #b5c7ae;
+    --color-slate-400: #566b52;
+    --color-slate-500: #455a47;
+    --color-slate-600: #36473a;
+    --color-slate-700: #28372d;
+    --color-slate-800: #1a261f;
+    --color-slate-900: #0d150f;
+  }
+
+  [data-mode="light"][data-light="blush"] {
+    --page-bg: #f9f0f0;
+    --surface: #fffcfc;
+    --color-slate-50: #fcf5f5;
+    --color-slate-100: #f6e8e8;
+    --color-slate-200: #ead4d4;
+    --color-slate-300: #d8b6b6;
+    --color-slate-400: #7a5a5c;
+    --color-slate-500: #664a4c;
+    --color-slate-600: #523a3c;
+    --color-slate-700: #3f2c2e;
+    --color-slate-800: #2c1f21;
+    --color-slate-900: #1a1213;
+  }
+
+  /* Maximum legibility: pure white, near-black text, and borders strong enough to see (3:1). */
+  [data-mode="light"][data-light="contrast"] {
+    --page-bg: #ffffff;
+    --surface: #ffffff;
+    --color-slate-50: #f5f5f5;
+    --color-slate-100: #e8e8e8;
+    --color-slate-200: #c8c8c8;
+    --color-slate-300: #8c8c8c;
+    --color-slate-400: #4d4d4d;
+    --color-slate-500: #3d3d3d;
+    --color-slate-600: #2e2e2e;
+    --color-slate-700: #202020;
+    --color-slate-800: #111111;
+    --color-slate-900: #000000;
+  }
+}
